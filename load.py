@@ -21,7 +21,7 @@ NOT_A_WICKET = {"retired hurt"}
 
 def download(path=ZIP):
     path.parent.mkdir(exist_ok=True)
-    request = urllib.request.Request(SOURCE, headers={"User-Agent": "ipl-ball-by-ball"})
+    request = urllib.request.Request(SOURCE, headers={"User-Agent": "every-ball-counts"})
     with urllib.request.urlopen(request, timeout=60) as response:
         path.write_bytes(response.read())
     return path

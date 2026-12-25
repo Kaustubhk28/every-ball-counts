@@ -1,10 +1,10 @@
-# IPL, ball by ball
+# Every Ball Counts
 
-**[Open the page](https://kaustubhk28.github.io/ipl-ball-by-ball/)**
+**[Open the page](https://kaustubhk28.github.io/every-ball-counts/)**
 
 Pick an IPL match since 2008 and watch each team's chance of winning move with every ball. You can also look up any batter against any bowler.
 
-[![Punjab needing 10 from 15 balls against Rajasthan in 2021, a match they lost](preview.png)](https://kaustubhk28.github.io/ipl-ball-by-ball/)
+[![Punjab needing 10 from 15 balls against Rajasthan in 2021, a match they lost](preview.png)](https://kaustubhk28.github.io/every-ball-counts/)
 
 ## How it works
 
