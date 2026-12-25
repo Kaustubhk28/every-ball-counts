@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IPL, ball by ball</title>
+  <meta name="description" content="Replay any IPL match since 2008 and watch the chance of winning move with every ball. Then look up any batter against any bowler.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://kaustubhk28.github.io/ipl-ball-by-ball/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="IPL, ball by ball">
+  <meta property="og:description" content="Replay any IPL match since 2008 and watch the chance of winning move with every ball.">
+  <meta property="og:url" content="https://kaustubhk28.github.io/ipl-ball-by-ball/">
+  <meta property="og:image" content="https://kaustubhk28.github.io/ipl-ball-by-ball/preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="wrap">
+    <h1>IPL, ball by ball</h1>
+    <p class="lead">Pick a match and watch each team’s chance of winning move with every ball.</p>
+  </header>
+
+  <main>
+    <section class="wrap replay" id="replay" aria-label="Match replay">
+      <div class="pick">
+        <label>Season <select id="season"></select></label>
+        <label class="grow">Match <select id="match"></select></label>
+      </div>
+
+      <div class="stage">
+        <div class="board">
+          <p class="now" id="situation"></p>
+          <p class="facing" id="facing"></p>
+        </div>
+        <ol class="over" id="over" aria-label="This over"></ol>
+        <div class="chances">
+          <p><span class="swatch first"></span><span id="first-name"></span> <strong id="first-chance"></strong></p>
+          <p><strong id="second-chance"></strong> <span id="second-name"></span><span class="swatch second"></span></p>
+          <div class="split" aria-hidden="true"><i id="split"></i></div>
+        </div>
+        <div class="chart" id="chart"></div>
+        <div class="controls">
+          <button id="play" type="button">Play</button>
+          <input id="ball" type="range" min="0" value="0" aria-label="Ball">
+        </div>
+        <p class="note" id="note"></p>
+      </div>
+
+      <div class="moments">
+        <h2>Balls that changed this match</h2>
+        <ol id="moments"></ol>
+        <details>
+          <summary>See every over in a table</summary>
+          <div class="scroll"><table id="table"></table></div>
+        </details>
+      </div>
+
+      <aside>
+        <h2>Biggest comebacks</h2>
+        <p class="soft">How low the winner’s chance fell. Pick one to start from its worst moment.</p>
+        <ol class="comebacks" id="comebacks"></ol>
+      </aside>
+    </section>
+
+    <section class="wrap" id="matchups" aria-labelledby="matchups-title">
+      <h2 id="matchups-title">Any batter against any bowler</h2>
+      <div class="pick">
+        <label class="grow">Batter <input id="batter" list="batters" autocomplete="off" spellcheck="false" placeholder="Surname, like Kohli"></label>
+        <label class="grow">Bowler <input id="bowler" list="bowlers" autocomplete="off" spellcheck="false" placeholder="Surname, like Bumrah"></label>
+        <button id="shuffle" type="button">Surprise me</button>
+      </div>
+      <datalist id="batters"></datalist>
+      <datalist id="bowlers"></datalist>
+      <div class="duel" id="duel" aria-live="polite"></div>
+    </section>
+
+    <section class="wrap" id="model" aria-labelledby="model-title">
+      <h2 id="model-title">How far can you trust the chance?</h2>
+      <div class="trust">
+        <div>
+          <p id="trust-summary"></p>
+          <table id="trust-table"></table>
+          <p>Later rows count only the matches that were still undecided, so they’re the closest ones.</p>
+          <p>It only knows the score, the wickets, the balls left and how high-scoring the league has been lately. It doesn’t know who’s batting, the pitch, the dew or the toss.</p>
+          <p>Each replay uses a model that never saw that season, so it can’t already know the ending.</p>
+        </div>
+        <figure>
+          <div id="trust-chart"></div>
+          <figcaption class="soft">Each dot groups the balls where the model gave a similar chance. On the line means it was exactly right.</figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <p id="source"></p>
+    <p>Made by <a href="https://kaustubhk28.github.io/">Kaustubh Sunil Khedekar</a>. See <a href="https://github.com/Kaustubhk28/ipl-ball-by-ball">how it’s built</a>. Not connected with the IPL or any team.</p>
+  </footer>
+</body>
+</html>

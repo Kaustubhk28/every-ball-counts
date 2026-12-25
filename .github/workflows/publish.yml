@@ -1,0 +1,41 @@
+# Fetches the latest matches, rebuilds and tests everything, then publishes the page.
+# If any step fails, the page that's already online stays as it is.
+name: Update the page
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 3 * 3-6 *" # Every morning in the months the IPL is usually played
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pages
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python build.py --fresh
+      - run: python -m pytest -q
+      - run: mkdir site && cp -r index.html style.css app.js favicon.svg preview.png fonts data site/
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - id: pages
+        uses: actions/deploy-pages@v5
